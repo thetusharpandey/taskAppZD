@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Task Timeline</title>
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/timeline.css">
+  <link rel="stylesheet" href="css/nodes.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">T</span><div><strong>WORK TIMELINE</strong><small>SHARED OPERATIONS WORKSPACE</small></div></div>
+    <div class="toolbar">
+      <span id="sync-state" class="sync-state">NOT CONNECTED</span>
+      <label class="dependent-filter" for="dependent-filter">Dependent
+        <select id="dependent-filter" aria-label="Filter tasks by dependent">
+          <option value="all">All</option>
+        </select>
+      </label>
+      <button id="refresh-btn" class="button button-quiet" type="button">↻ Refresh</button>
+      <label class="filter-control"><input id="hide-closed" type="checkbox"> Hide closed</label>
+      <button id="new-task-btn" class="button button-primary" type="button">＋ New task</button>
+    </div>
+  </header>
+  <main class="workspace">
+    <aside class="date-rail"><div class="rail-label">UTC TIMELINE</div><div id="date-index"></div></aside>
+    <section id="timeline" class="timeline" aria-label="Chronological task timeline">
+      <div id="timeline-empty" class="empty-state">Connect your Google Apps Script endpoint to load the workspace.</div>
+    </section>
+  </main>
+  <dialog id="task-dialog" class="dialog">
+    <form id="task-form" method="dialog">
+      <div class="dialog-heading"><div><small id="task-dialog-kicker">NEW NODE</small><h2 id="task-dialog-title">Create task</h2></div><button class="icon-button" value="cancel" formnovalidate aria-label="Close">×</button></div>
+      <label class="field-label" for="task-description">Task description</label>
+      <textarea id="task-description" rows="4" required maxlength="12000" placeholder="Describe the task…"></textarea>
+      <label class="field-label dependent-field-label" for="task-dependent">Dependent <span aria-hidden="true">*</span></label>
+      <select id="task-dependent" required>
+        <option value="">Select dependent</option>
+      </select>
+      <div class="dialog-actions"><button class="button button-quiet" value="cancel" formnovalidate>Cancel</button><button id="save-task-btn" class="button button-primary" value="default">Create node</button></div>
+    </form>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
